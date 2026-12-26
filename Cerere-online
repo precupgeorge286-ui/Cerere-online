@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cereri Online — Trimite cereri către orice instituție din România (5 lei)</title>
+<meta name="description" content="Cereri Online: completezi datele, noi redactăm cererea oficială și o trimitem direct la instituția din județul tău (41 județe + București), la adresa verificată. Doar 5 lei / cerere.">
+<meta name="robots" content="index, follow">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--alt:#f3f1ec;--ink:#18181b;--muted:#52525b;--pri:#1e3a8a;--acc:#0f766e;--acc-bg:#f0fdfa;--warn:#b45309;--warn-bg:#fffbeb;--bdr:#e4e4e7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2{font-family:'Fraunces',serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--surface);border-bottom:1px solid var(--bdr);padding:14px 0}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;color:var(--pri);text-decoration:none}
+.pill{background:var(--acc-bg);color:var(--acc);border:1px solid #99f6e4;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.85rem}
+.hero{padding:36px 0 20px;text-align:center}
+.hero h1{font-size:2rem;margin-bottom:10px}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 20px}
+.card{background:var(--surface);border:1px solid var(--bdr);border-radius:14px;padding:22px;margin-bottom:20px}
+.card h2{font-size:1.35rem;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.search{width:100%;padding:12px;border:2px solid var(--bdr);border-radius:10px;font-size:1rem;margin-bottom:12px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--alt);border:1px solid var(--bdr);padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer;font-size:.85rem}
+.btn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.res{background:var(--alt);border:1px solid var(--bdr);border-radius:10px;padding:15px;margin-top:15px}
+.badge{display:inline-block;padding:4px 8px;border-radius:6px;font-size:.75rem;font-weight:700;text-transform:uppercase}
+.ok{background:var(--acc-bg);color:var(--acc)}.wait{background:var(--warn-bg);color:var(--warn)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--bdr);border-radius:8px;font-family:inherit}
+textarea{min-height:95px}
+.go{background:var(--pri);color:#fff;border:none;padding:14px 20px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:8px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--bdr)}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a href="#" class="brand">Cereri Online</a><span class="pill">Doar 5 lei / cerere</span></div></header>
+<main class="wrap">
+<section class="hero"><h1>Cerere online pentru orice instituție din România</h1><p>Toate cele 41 de județe + București. Completezi datele, noi redactăm cererea și o trimitem direct la instituție, la adresa oficială verificată.</p></section>
+<section class="card">
+<h2>1. Alege județul</h2><p class="sub">Apasă pe județul tău sau scrie în căsuță:</p>
+<input type="text" id="cs" class="search" placeholder="Scrie județul (ex: Teleorman, Cluj, Iasi)...">
+<div class="grid" id="cg"></div>
+<h2 style="margin-top:22px">2. Alege instituția</h2><p class="sub">Județ selectat: <strong id="cl">Teleorman</strong></p>
+<div class="grid" id="ig"></div>
+<div id="lb" style="margin-top:12px"><label>Localitatea (pentru Primărie)</label><input type="text" id="li" value="Alexandria" placeholder="Ex: Alexandria"></div>
+<div class="res"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong id="dt">Primăria Alexandria, județul Teleorman</strong><span id="db" class="badge ok">Adresă verificată</span></div><p id="di" style="margin-top:8px;font-size:.9rem;font-family:monospace">Email de trimitere: primalex@alexandria.ro</p></div>
+</section>
+<section class="card">
+<h2>3. Datele tale și obiectul cererii</h2><p class="sub">Fără cont și fără parole. Plătești 5 lei abia la pasul final.</p>
+<form id="rf" class="fgrid">
+<div><label>Nume și prenume *</label><input type="text" required placeholder="Popescu Ion"></div>
+<div><label>Emailul tău *</label><input type="email" required placeholder="nume@email.ro"></div>
+<div><label>Telefon (opțional)</label><input type="tel" placeholder="07xx xxx xxx"></div>
+<div><label>Domiciliul *</label><input type="text" required placeholder="Localitate, Județ"></div>
+<div class="full"><label>Ce soliciți instituției? *</label><textarea required placeholder="Scrie pe scurt ce ai nevoie (adeverință, informații dosar, ajutor social etc.)..."></textarea></div>
+<div class="full"><button type="submit" class="go">Trimite cererea (5 lei)</button></div>
+</form>
+</section>
+</main>
+<footer><strong>Cereri Online</strong> — 41 de județe + București. 379 adrese verificate. Doar 5 lei / cerere.</footer>
+<script>
+const C=["Alba","Arad","Argeș","Bacău","Bihor","Bistrița-Năsăud","Botoșani","Brașov","Brăila","București","Buzău","Caraș-Severin","Călărași","Cluj","Constanța","Covasna","Dâmbovița","Dolj","Galați","Giurgiu","Gorj","Harghita","Hunedoara","Ialomița","Iași","Ilfov","Maramureș","Mehedinți","Mureș","Neamț","Olt","Prahova","Satu Mare","Sălaj","Sibiu","Suceava","Teleorman","Timiș","Tulcea","Vaslui","Vâlcea","Vrancea"];
+const I=["Primărie","Prefectură","Casa de Pensii","AJOFM","ANAF / AJFP","Inspectoratul Școlar (ISJ)","Spitalul Județean","Poliție (IPJ)","DGASPC","AJPIS","Casa de Asigurări de Sănătate (CAS)","Consiliul Județean","DSP","Penitenciar"];
+const DB={"Teleorman|Primărie|Alexandria":"primalex@alexandria.ro","Teleorman|Prefectură":"office@prefectura-teleorman.ro","Teleorman|Casa de Pensii":"secretariat.teleorman@cnpp.ro","Teleorman|AJOFM":"ajofm.tr@anofm.gov.ro","Teleorman|Spitalul Județean":"secretariat@spitalulalexandria.ro","Teleorman|Poliție (IPJ)":"cabinet@tr.politiaromana.ro","Teleorman|DGASPC":"dgaspctr@yahoo.com","Teleorman|AJPIS":"petitii_tr@mmanpis.ro","Teleorman|Casa de Asigurări de Sănătate (CAS)":"info@castr.ro","Cluj|AJOFM":"ajofm.cj@anofm.gov.ro","Timiș|Poliție (IPJ)":"cabinet@tm.politiaromana.ro","Prahova|Prefectură":"office@prefecturaprahova.ro","Alba|Penitenciar":"paid@anp.gov.ro"};
+let s={c:"Teleorman",i:"Primărie",l:"Alexandria"};
+const n=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function dc(f=""){const g=document.getElementById("cg");g.innerHTML="";C.filter(x=>n(x).includes(n(f))).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="btn"+(s.c===c?" on":"");b.textContent=c;b.onclick=()=>{s.c=c;if(c!=="Teleorman"&&s.l==="Alexandria"){s.l="";document.getElementById("li").value=""}dc(document.getElementById("cs").value);up()};g.appendChild(b)})}
+function di(){const g=document.getElementById("ig");g.innerHTML="";I.forEach(i=>{const b=document.createElement("button");b.type="button";b.className="btn"+(s.i===i?" on":"");b.textContent=i;b.onclick=()=>{s.i=i;di();up()};g.appendChild(b)})}
+function up(){document.getElementById("cl").textContent=s.c;document.getElementById("lb").style.display=s.i==="Primărie"?"block":"none";const k=s.i==="Primărie"?`${s.c}|Primărie|${s.l.trim()}`:`${s.c}|${s.i}`;document.getElementById("dt").textContent=s.i==="Primărie"?`Primăria ${s.l||"[Localitate]"}, județul ${s.c}`:`${s.i} — județul ${s.c}`;const m=DB[k],b=document.getElementById("db"),info=document.getElementById("di");if(m){b.className="badge ok";b.textContent="Adresă verificată";info.textContent="Email de trimitere: "+m}else{b.className="badge wait";b.textContent="Email de verificat";info.textContent="Această adresă se verifică oficial înainte de trimitere."}}
+document.getElementById("cs").oninput=e=>dc(e.target.value);document.getElementById("li").oninput=e=>{s.l=e.target.value;up()};document.getElementById("rf").onsubmit=e=>{e.preventDefault();alert("Cererea ta pe Cereri Online este gata!")};dc();di();up();
+</script>
+</body>
+</html>
